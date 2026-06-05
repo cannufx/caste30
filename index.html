@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Caste · 30</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Great+Vibes&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --zaff:#3A6BD8;            /* zaffiro fiordaliso brillante (foto) */
+    --zaff-deep:#0E2C72;       /* cuore profondo */
+    --zaff-lite:#9CC4FF;       /* faccette chiare */
+    --oro:#D4AF37;
+    --oro-light:#F2D98A;
+    --oro-deep:#A67C1E;
+    --titanio:#8A9099;         /* grigio titanio satinato (maglia) */
+    --titanio-soft:rgba(170,178,190,.42);
+    --void:#000005;
+    --ink:#EAEFFA;
+    --ink-soft:rgba(234,239,250,.55);
+    --ink-faint:rgba(234,239,250,.32);
+
+    --ring-bind: 2400ms;      /* durata aggancio maglia hero */
+    --ease-bind: cubic-bezier(.65,0,.18,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{
+    -webkit-text-size-adjust:100%;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--void);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* Fondo: notte stellata, sempre presente e calma fino al payoff finale */
+  .bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+      radial-gradient(100% 72% at 50% 112%, rgba(13,35,94,.58) 0%, rgba(13,35,94,.16) 44%, transparent 70%),
+      radial-gradient(90% 55% at 50% -10%, rgba(70,111,198,.14) 0%, transparent 60%),
+      linear-gradient(180deg,#000006 0%, #020512 58%, #030819 100%);
+  }
+  .stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:.72;
+    background-repeat:repeat;
+  }
+  .stars.far{
+    background-image:
+      radial-gradient(circle at 14px 28px, rgba(234,243,255,.72) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 92px 82px, rgba(156,196,255,.44) 0 .8px, transparent 1.5px),
+      radial-gradient(circle at 144px 36px, rgba(234,243,255,.55) 0 .7px, transparent 1.4px);
+    background-size:168px 132px;
+    opacity:.44;
+  }
+  .stars.near{
+    background-image:
+      radial-gradient(circle at 36px 58px, rgba(234,243,255,.9) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 126px 22px, rgba(156,196,255,.62) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 184px 118px, rgba(242,217,138,.62) 0 .9px, transparent 1.7px);
+    background-size:220px 176px;
+    opacity:.34;
+    animation:starDrift 42s linear infinite;
+  }
+  @keyframes starDrift{to{transform:translate3d(-36px,24px,0);}}
+  .grain{
+    position:fixed;
+    inset:-50%;
+    z-index:-1;
+    opacity:.05;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 7s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%,100%{transform:translate(0,0)}
+    25%{transform:translate(-3%,2%)}
+    50%{transform:translate(2%,-3%)}
+    75%{transform:translate(-2%,-2%)}
+  }
+
+  /* ---------- struttura schermate ---------- */
+  main{position:relative;z-index:1;}
+  section{
+    min-height:100svh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:clamp(30px,9vw,64px) max(28px,env(safe-area-inset-left)) clamp(30px,9vw,64px) max(28px,env(safe-area-inset-right));
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    overflow:hidden;
+  }
+  section:first-child{padding-top:max(24px,env(safe-area-inset-top));}
+
+  .eyebrow{
+    font-size:14px;
+    letter-spacing:.4em;
+    text-transform:uppercase;
+    color:var(--titanio);            /* grigio titanio satinato */
+    font-weight:500;
+    margin-bottom:1.6rem;
+    padding-left:.4em;
+    position:relative;
+    text-shadow:0 0 12px var(--void), 0 0 22px var(--void);
+  }
+  /* trattino titanio satinato accanto all'eyebrow — tocco materico opaco */
+  .eyebrow::after{
+    content:"";
+    display:block;
+    width:34px;height:1px;
+    margin:.85rem auto 0;
+    background:linear-gradient(90deg, transparent, var(--titanio-soft) 40%, rgba(212,175,55,.5) 100%);
+  }
+  .lede{
+    font-family:'Bodoni Moda',serif;
+    font-weight:400;
+    font-size:clamp(29px,8.2vw,46px);
+    line-height:1.18;
+    letter-spacing:.005em;
+    max-width:13.5ch;
+    color:#F4F7FF;            /* contrasto alto */
+    text-shadow:0 0 14px var(--void), 0 0 26px var(--void);
+  }
+  .line{display:block;}
+  .lede .word,
+  .teaser-line .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(18px);
+    filter:blur(8px);
+    transition:
+      opacity .95s ease,
+      transform .95s var(--ease-bind),
+      filter .95s ease;
+    transition-delay:calc(var(--i, 0) * 72ms);
+    will-change:transform,opacity,filter;
+  }
+  .reveal.in .word{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+  .lede em{
+    font-style:italic;
+    color:var(--oro-light);
+  }
+  .note{
+    margin-top:1.35rem;
+    font-size:16px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+    max-width:25ch;
+    text-shadow:0 0 12px var(--void), 0 0 22px var(--void);
+  }
+  .note .word,
+  .final-copy .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(12px);
+    filter:blur(5px);
+    transition:
+      opacity .8s ease,
+      transform .8s var(--ease-bind),
+      filter .8s ease;
+    transition-delay:calc(140ms + var(--i, 0) * 45ms);
+  }
+  .reveal.in .note .word,
+  .note.reveal.in .word,
+  .final-copy.reveal.in .word{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+
+  .nav-dots{
+    position:fixed;
+    right:max(14px,env(safe-area-inset-right));
+    top:50%;
+    z-index:5;
+    display:grid;
+    gap:12px;
+    transform:translateY(-50%);
+    pointer-events:none;
+  }
+  .nav-dots i{
+    width:4px;
+    height:18px;
+    border-radius:99px;
+    background:rgba(234,239,250,.18);
+    transition:background .45s ease, transform .45s var(--ease-bind);
+  }
+  .nav-dots i.active{
+    background:linear-gradient(180deg,var(--oro-light),var(--oro));
+    transform:scaleY(1.35);
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{gap:0;}
+  .intro-title{
+    display:grid;
+    justify-items:center;
+    gap:.7rem;
+    opacity:0;
+    transform:translateY(14px) scale(.98);
+    filter:blur(8px);
+    transition:opacity 1.2s ease, transform 1.2s var(--ease-bind), filter 1.2s ease;
+  }
+  .intro-title.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+  .intro-number{
+    font-family:'Bodoni Moda',serif;
+    font-size:clamp(92px,32vw,148px);
+    line-height:.78;
+    font-weight:500;
+    background:linear-gradient(145deg,#FFF1BF 0%, var(--oro-light) 28%, var(--oro) 54%, var(--oro-deep) 78%, #F8E8A8 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 20px rgba(212,175,55,.14);
+  }
+  .intro-name{
+    font-size:12px;
+    letter-spacing:.44em;
+    text-transform:uppercase;
+    color:rgba(234,239,250,.54);
+    padding-left:.44em;
+  }
+  .stage{
+    position:relative;
+    width:min(76vw,310px);
+    aspect-ratio:1/1;
+    display:grid;
+    place-items:center;
+  }
+  .stage::before{
+    content:"";
+    position:absolute;
+    inset:18%;
+    border-radius:999px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(58,107,216,.18), transparent 54%),
+      linear-gradient(180deg, transparent, rgba(212,175,55,.08), transparent);
+    opacity:0;
+    transform:scale(.86);
+    animation:stageAura 5.8s ease-in-out infinite;
+    animation-delay:2.2s;
+  }
+  @keyframes stageAura{
+    0%,100%{opacity:.12;transform:scale(.86);}
+    45%{opacity:.56;transform:scale(1);}
+  }
+  .stage svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+  .jewel-stage{
+    margin-bottom:clamp(6px,2vw,14px);
+  }
+  #hero .jewel-stage{
+    display:none;
+  }
+  #segno .jewel-stage{
+    display:grid;
+    width:min(54vw,210px);
+  }
+  .jewel-slot{
+    position:relative;
+    width:min(54vw,210px);
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    margin-bottom:clamp(4px,2vw,12px);
+  }
+  .jewel-slot.reveal{
+    transform:translateY(34px) scale(.92);
+  }
+  .jewel-slot.reveal.in{
+    transform:translateY(0) scale(1);
+  }
+  #segno .falling-star{
+    position:absolute;
+    left:var(--sx);
+    top:var(--sy);
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff 0%, rgba(234,243,255,.86) 34%, rgba(156,196,255,.32) 62%, rgba(58,107,216,0) 74%);
+    box-shadow:0 0 13px rgba(156,196,255,.62);
+    opacity:.78;
+    transform:translate(-50%,-50%) scale(.72);
+    z-index:2;
+  }
+  #segno .falling-star::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    right:50%;
+    width:34px;
+    height:1px;
+    background:linear-gradient(90deg, rgba(156,196,255,.65), transparent);
+    opacity:0;
+    transform:translateY(-50%) rotate(var(--trail, 18deg));
+    transform-origin:right center;
+  }
+  #segno.jewel-active .falling-star{
+    animation:fallToGem 1.46s var(--ease-bind) var(--delay) forwards;
+  }
+  #segno.jewel-active .falling-star::after{
+    animation:trailWake 1.46s var(--ease-bind) var(--delay) forwards;
+  }
+  @keyframes fallToGem{
+    0%{opacity:.72;left:var(--sx);top:var(--sy);transform:translate(-50%,-50%) scale(.72);}
+    54%{opacity:1;filter:drop-shadow(0 0 22px rgba(156,196,255,.92));}
+    88%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(1.18);}
+    100%{opacity:0;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) scale(.2);}
+  }
+  @keyframes trailWake{
+    0%,18%{opacity:0;transform:translateY(-50%) rotate(var(--trail, 18deg)) scaleX(.25);}
+    46%{opacity:.75;transform:translateY(-50%) rotate(var(--trail, 18deg)) scaleX(1);}
+    100%{opacity:0;transform:translateY(-50%) rotate(var(--trail, 18deg)) scaleX(.35);}
+  }
+
+  /* capsula incisa attorno ai tre zaffiri (placca firma) */
+  .capsule{
+    fill:none;
+    stroke:var(--titanio-soft);
+    stroke-width:1;
+    opacity:0;
+    transition:opacity 1.1s ease .2s, filter 1.1s ease .2s;
+    filter:drop-shadow(0 0 1px rgba(0,0,0,.6));
+  }
+  .capsule.on{
+    opacity:1;
+    filter:drop-shadow(0 0 10px rgba(138,144,153,.14));
+  }
+
+  /* cerchio oro: nasce piccolo e allineato sotto alle gemme */
+  .ring{
+    fill:none;
+    stroke:url(#goldGrad);
+    stroke-width:3.2;
+    stroke-linecap:round;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.65)) drop-shadow(0 0 7px rgba(230,192,78,.38));
+    stroke-dasharray:var(--len);
+    stroke-dashoffset:var(--len);
+  }
+  .ring-glow{
+    fill:none;
+    stroke:rgba(230,192,78,.16);
+    stroke-width:6;
+    stroke-linecap:round;
+    stroke-dasharray:var(--len);
+    stroke-dashoffset:var(--len);
+  }
+  .ring-inner{
+    fill:none;
+    stroke:rgba(65,39,8,.85);
+    stroke-width:1;
+    stroke-dasharray:var(--lenIn);
+    stroke-dashoffset:var(--lenIn);
+  }
+  .ring-highlight{
+    fill:none;
+    stroke:rgba(255,247,213,.82);
+    stroke-width:1.2;
+    stroke-linecap:round;
+    stroke-dasharray:9 72;
+    opacity:0;
+    filter:drop-shadow(0 0 5px rgba(255,247,213,.55));
+  }
+  .jewel-slot.in .ring-highlight{
+    animation:highlightWake 1.2s ease 3.9s forwards;
+  }
+  @keyframes highlightWake{to{opacity:1;}}
+
+  /* stelle iniziali: si accendono prima di diventare zaffiri */
+  .dot{
+    transform-box:fill-box;
+    transform-origin:center;
+    opacity:0;
+    transform:scale(.66) rotate(-18deg);
+    filter:drop-shadow(0 0 5px rgba(58,107,216,.55));
+  }
+  .star-shape{
+    fill:none;
+    stroke:var(--zaff-lite);
+    stroke-width:1.35;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    opacity:0;
+    filter:drop-shadow(0 0 8px rgba(156,196,255,.72));
+  }
+  .gem-body{
+    opacity:0;
+    transform-box:fill-box;
+    transform-origin:center;
+    transform:scale(.52);
+  }
+  .dot.starred{
+    animation:starArrive .86s var(--ease-bind) forwards, starHold 2.9s ease-in-out infinite .86s;
+  }
+  .dot.starred .star-shape{
+    animation:starTrace .86s ease forwards, starTwinkle 2.9s ease-in-out infinite .86s;
+  }
+  .dot.lit{
+    animation:starSettle .92s var(--ease-bind) forwards, pulse 4.6s ease-in-out infinite .92s;
+  }
+  .dot.lit .star-shape{animation:starToGem .74s ease forwards;}
+  .dot.lit .gem-body{animation:gemMaterialize 1.04s var(--ease-bind) forwards;}
+  .dot .sparkle{fill:#fff;opacity:0;}
+  .dot.lit .sparkle{animation:sparkle 3.6s ease-in-out infinite .84s;}
+  @keyframes starArrive{
+    0%{opacity:0;transform:scale(.22) rotate(-42deg);}
+    62%{opacity:1;transform:scale(1.18) rotate(6deg);}
+    100%{opacity:1;transform:scale(1) rotate(0deg);}
+  }
+  @keyframes starHold{
+    0%,100%{filter:drop-shadow(0 0 6px rgba(156,196,255,.55));}
+    48%{filter:drop-shadow(0 0 15px rgba(156,196,255,.9));}
+  }
+  @keyframes starTrace{
+    0%{opacity:0;stroke-dasharray:0 80;}
+    100%{opacity:1;stroke-dasharray:80 0;}
+  }
+  @keyframes starTwinkle{
+    0%,100%{opacity:.64;transform:scale(.95);}
+    48%{opacity:1;transform:scale(1.08);}
+  }
+  @keyframes starToGem{
+    0%{opacity:1;transform:scale(1) rotate(0deg);}
+    100%{opacity:0;transform:scale(.34) rotate(45deg);}
+  }
+  @keyframes gemMaterialize{
+    0%{opacity:0;transform:scale(.38);filter:drop-shadow(0 0 0 rgba(91,141,238,0));}
+    48%{opacity:1;transform:scale(1.32);filter:drop-shadow(0 0 18px rgba(156,196,255,.95));}
+    72%{opacity:1;transform:scale(.94);filter:drop-shadow(0 0 9px rgba(91,141,238,.72));}
+    100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 7px rgba(91,141,238,.58));}
+  }
+  @keyframes starSettle{
+    0%{opacity:1;transform:scale(1) rotate(0deg);}
+    100%{opacity:1;transform:scale(1) rotate(0deg);}
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(58,107,216,.55));}
+    46%{transform:scale(1.08);filter:drop-shadow(0 0 10px rgba(91,141,238,.82));}
+    63%{transform:scale(1.02);filter:drop-shadow(0 0 7px rgba(91,141,238,.62));}
+  }
+  @keyframes sparkle{
+    0%,100%{opacity:0;transform:scale(.6);}
+    44%{opacity:0;}
+    50%{opacity:.95;transform:scale(1.15);}
+    58%{opacity:.2;}
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));
+    left:50%;
+    transform:translateX(-50%);
+    font-size:11px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    opacity:0;
+    transition:opacity 1s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.7rem;
+  }
+  .scroll-cue.show{opacity:1;animation:float 2.6s ease-in-out infinite;}
+  .scroll-cue span{display:block;width:1px;height:26px;background:linear-gradient(var(--oro),transparent);}
+  @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s var(--ease-bind);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal.d1{transition-delay:.14s;}
+  .reveal.d2{transition-delay:.30s;}
+  .reveal.d3{transition-delay:.48s;}
+  .reveal.d4{transition-delay:.66s;}
+  .reveal.d5{transition-delay:.86s;}
+
+  .section-mark{
+    position:absolute;
+    inset:auto 0 7svh;
+    margin:auto;
+    width:min(68vw,260px);
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(138,144,153,.28), rgba(212,175,55,.34), transparent);
+    opacity:0;
+    transform:scaleX(.38);
+    transition:opacity 1.1s ease, transform 1.3s var(--ease-bind);
+  }
+  section.in-view .section-mark{
+    opacity:.9;
+    transform:scaleX(1);
+  }
+
+  .sign{
+    margin-top:1.35rem;
+    font-size:16px;
+    letter-spacing:.04em;
+    color:var(--oro-light);
+    text-shadow:0 0 12px var(--void), 0 0 22px var(--void);
+  }
+  .sign small{
+    display:block;
+    margin-top:.4rem;
+    font-size:12.5px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  .wolf-pack{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:clamp(10px,3.2vw,18px);
+    width:min(78vw,340px);
+    margin:clamp(26px,7vw,38px) auto 0;
+  }
+  .wolf{
+    position:relative;
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    overflow:visible;
+    opacity:0;
+    transform:translateY(22px) rotate(-6deg) scale(.78);
+    transition:opacity 1s ease, transform 1s var(--ease-bind), filter 1s ease;
+    transition-delay:calc(var(--i) * 150ms);
+  }
+  .reveal.in .wolf{
+    opacity:1;
+    transform:translateY(0) rotate(0deg) scale(1);
+  }
+  .wolf svg{
+    display:none;
+  }
+  .wolf-mark{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    filter:drop-shadow(0 0 16px rgba(91,141,238,.58)) drop-shadow(0 0 2px rgba(187,215,255,.5));
+  }
+  .wolf.gold .wolf-mark{
+    filter:drop-shadow(0 0 17px rgba(212,175,55,.6)) drop-shadow(0 0 2px rgba(255,247,213,.65));
+  }
+  .wolf.gold::after{
+    content:"";
+    position:absolute;
+    inset:7% 0 7%;
+    background:linear-gradient(105deg, transparent 30%, rgba(255,247,213,.72) 45%, transparent 59%);
+    mix-blend-mode:screen;
+    opacity:0;
+    transform:translateX(-74%) skewX(-10deg);
+    pointer-events:none;
+    clip-path:inset(0 0 0 0 round 12px);
+  }
+  .reveal.in .wolf.gold::after{
+    animation:wolfGoldSweep 2.2s cubic-bezier(.65,0,.18,1) 1.05s forwards;
+  }
+  @keyframes wolfGoldSweep{
+    0%{opacity:0;transform:translateX(-74%) skewX(-10deg);}
+    28%{opacity:.75;}
+    100%{opacity:0;transform:translateX(74%) skewX(-10deg);}
+  }
+
+  /* ---------- TEASER ---------- */
+  #segno{
+    gap:clamp(18px,5vw,30px);
+    padding-bottom:max(58px,calc(env(safe-area-inset-bottom) + 42px));
+  }
+  /* teaser: la sola maglia d'oro ovale che pulsa nel buio */
+  .final-mark{
+    position:relative;
+    width:clamp(86px,24vw,124px);
+    height:clamp(126px,34vw,180px);
+    display:grid;
+    place-items:end center;
+    margin-bottom:clamp(8px,3vw,16px);
+  }
+  .teaser-ring{
+    width:clamp(58px,17vw,86px);
+    height:clamp(88px,25vw,128px);
+    border-radius:50% / 50%;
+    border:5px solid transparent;
+    background:
+      linear-gradient(var(--void),var(--void)) padding-box,
+      linear-gradient(150deg,var(--oro-light),var(--oro),var(--oro-deep)) border-box;
+    animation:beacon 3.8s ease-in-out infinite;
+    position:relative;
+    overflow:hidden;
+  }
+  .teaser-ring::after{
+    content:"";
+    position:absolute;
+    inset:-35% -90%;
+    background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.85), transparent 58%);
+    opacity:.72;
+    transform:translateX(-35%) rotate(8deg);
+    animation:goldSweep 5.2s cubic-bezier(.65,0,.18,1) infinite;
+  }
+  @keyframes beacon{
+    0%,100%{transform:scale(1);box-shadow:0 0 18px 1px rgba(230,192,78,.22);}
+    47%{transform:scale(1.055);box-shadow:0 0 38px 6px rgba(230,192,78,.42);}
+    62%{transform:scale(1.015);box-shadow:0 0 24px 2px rgba(230,192,78,.28);}
+  }
+  @keyframes goldSweep{
+    0%,54%{transform:translateX(-55%) rotate(8deg);opacity:0;}
+    63%{opacity:.68;}
+    82%,100%{transform:translateX(62%) rotate(8deg);opacity:0;}
+  }
+  .teaser-sparks{
+    position:absolute;
+    top:4%;
+    left:0;
+    right:0;
+    height:58%;
+    pointer-events:none;
+  }
+  .teaser-sparks i{
+    position:absolute;
+    left:50%;
+    width:6px;
+    height:6px;
+    border-radius:999px;
+    background:radial-gradient(circle,#BBD7FF 0%,var(--zaff) 45%,transparent 72%);
+    box-shadow:0 0 16px rgba(91,141,238,.88);
+    opacity:.88;
+    transform:translateX(-50%) scale(.86);
+    animation:sparkBreath 4.8s ease-in-out infinite;
+  }
+  .teaser-sparks i:nth-child(1){top:18%;animation-delay:.15s;}
+  .teaser-sparks i:nth-child(2){top:48%;animation-delay:.42s;}
+  .teaser-sparks i:nth-child(3){top:78%;animation-delay:.72s;}
+  @keyframes sparkBreath{
+    0%,100%{opacity:.42;transform:translateX(-50%) scale(.72);}
+    42%{opacity:1;transform:translateX(-50%) scale(1.1);}
+    60%{opacity:.58;transform:translateX(-50%) scale(.88);}
+  }
+  .teaser-line{
+    font-family:'Bodoni Moda',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(22px,6.4vw,32px);
+    line-height:1.4;
+    color:var(--ink);
+    max-width:16ch;
+    text-shadow:0 0 14px var(--void), 0 0 26px var(--void);
+  }
+  .final-copy{
+    margin-top:.4rem;
+    font-size:16px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+    max-width:min(84vw,340px);
+    text-shadow:0 0 12px var(--void), 0 0 22px var(--void);
+  }
+  .final-aside{
+    margin-top:-.95rem;
+    font-size:15px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    max-width:28ch;
+    text-shadow:0 0 12px var(--void), 0 0 22px var(--void);
+  }
+  .final-aside small{
+    display:block;
+    margin-top:.35rem;
+    font-size:10.5px;
+    line-height:1.35;
+    color:rgba(234,239,250,.42);
+    white-space:nowrap;
+  }
+  .brothers{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:10px;
+    margin-top:.7rem;
+    width:min(78vw,330px);
+  }
+  .brothers > span{
+    min-width:0;
+    display:grid;
+    gap:.15rem;
+    text-align:center;
+  }
+  .brothers b{
+    font-family:'Bodoni Moda',serif;
+    font-size:clamp(16px,4.8vw,21px);
+    font-weight:500;
+    line-height:1;
+    color:var(--oro-light);
+    text-transform:lowercase;
+    text-shadow:0 0 13px rgba(212,175,55,.28);
+  }
+  .brothers small{
+    order:-1;
+    font-size:9px;
+    line-height:1.15;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    overflow-wrap:anywhere;
+  }
+  .teaser-sub{
+    font-size:13px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .dot{opacity:1;transform:none;}
+    .gem-body{opacity:1;transform:none;}
+    .star-shape{opacity:0;}
+    .ring,.ring-glow,.ring-inner{stroke-dashoffset:0;}
+    .capsule{opacity:1;}
+    .reveal{opacity:1;transform:none;}
+    .intro-title,.scroll-cue{opacity:1;transform:none;filter:none;}
+    .lede .word,.note .word,.teaser-line .word,.final-copy .word{opacity:1;transform:none;filter:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="stars far" aria-hidden="true"></div>
+  <div class="stars near" aria-hidden="true"></div>
+  <div class="grain"></div>
+  <div class="nav-dots" aria-hidden="true">
+    <i class="active"></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+
+  <main>
+    <!-- 1 · INTRO / HERO -->
+    <section id="hero">
+      <div class="stage jewel-stage" id="jewelStage">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <!-- oro lucido caldo (la singola maglia d'oro) -->
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"  stop-color="#FBE6A8"/>
+              <stop offset="30%" stop-color="#E6C04E"/>
+              <stop offset="55%" stop-color="#C99A2B"/>
+              <stop offset="78%" stop-color="#A67C1E"/>
+              <stop offset="100%" stop-color="#F2D98A"/>
+            </linearGradient>
+            <!-- zaffiro taglio brillante tondo: cuore profondo, faccette vive -->
+            <radialGradient id="gem" cx="40%" cy="34%" r="70%">
+              <stop offset="0%"   stop-color="#BBD7FF"/>   <!-- tavola illuminata -->
+              <stop offset="26%"  stop-color="#5B8DEE"/>
+              <stop offset="55%"  stop-color="#3A6BD8"/>   <!-- fiordaliso -->
+              <stop offset="82%"  stop-color="#1B3F95"/>
+              <stop offset="100%" stop-color="#0E2C72"/>   <!-- cuore profondo -->
+            </radialGradient>
+            <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#5B8DEE" stop-opacity=".7"/>
+              <stop offset="60%" stop-color="#3A6BD8" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#3A6BD8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- ===== CAPSULA firma: contorno inciso sottile attorno ai 3 zaffiri ===== -->
+          <rect class="capsule" id="capsule"
+                x="86" y="38" width="28" height="100" rx="14" ry="14"/>
+
+          <!-- ===== MAGLIA D'ORO: ultimo link sotto i tre segni ===== -->
+          <g id="linkWrap">
+            <circle class="ring-glow" id="ringGlow" cx="100" cy="146" r="10"/>
+            <circle class="ring"      id="ring"     cx="100" cy="146" r="8.6"/>
+            <circle class="ring-inner" id="ringInner" cx="100" cy="146" r="4.8"/>
+            <path class="ring-highlight" d="M95.5 142.5 Q99.4 137.8 104.7 142.1"/>
+          </g>
+
+          <!-- ===== TRE ZAFFIRI in fila verticale, brillante + micro-griffe ===== -->
+          <!-- d1 in alto, d2 centro, d3 basso (come la placca reale) -->
+          <g class="dot" id="d1">
+            <path class="star-shape" d="M100 53 L102.3 59.7 L109 62 L102.3 64.3 L100 71 L97.7 64.3 L91 62 L97.7 59.7 Z"/>
+            <g class="gem-body">
+              <circle cx="100" cy="62" r="8.4" fill="url(#gemGlow)" opacity=".9"/>
+              <circle cx="100" cy="62" r="6.2" fill="url(#gem)"/>
+              <g class="facets" stroke="#BBD7FF" stroke-width=".5" opacity=".55">
+                <line x1="100" y1="55.8" x2="100" y2="68.2"/>
+                <line x1="93.8" y1="62" x2="106.2" y2="62"/>
+                <line x1="95.6" y1="57.6" x2="104.4" y2="66.4"/>
+                <line x1="104.4" y1="57.6" x2="95.6" y2="66.4"/>
+              </g>
+              <circle class="sparkle" cx="97.4" cy="59.4" r="1.5"/>
+              <g class="prong" fill="var(--titanio)">
+                <circle cx="94.6" cy="56.6" r="1"/><circle cx="105.4" cy="56.6" r="1"/>
+                <circle cx="94.6" cy="67.4" r="1"/><circle cx="105.4" cy="67.4" r="1"/>
+              </g>
+            </g>
+          </g>
+          <g class="dot" id="d2">
+            <path class="star-shape" d="M100 81 L102.3 87.7 L109 90 L102.3 92.3 L100 99 L97.7 92.3 L91 90 L97.7 87.7 Z"/>
+            <g class="gem-body">
+              <circle cx="100" cy="90" r="8.4" fill="url(#gemGlow)" opacity=".9"/>
+              <circle cx="100" cy="90" r="6.2" fill="url(#gem)"/>
+              <g class="facets" stroke="#BBD7FF" stroke-width=".5" opacity=".55">
+                <line x1="100" y1="83.8" x2="100" y2="96.2"/>
+                <line x1="93.8" y1="90" x2="106.2" y2="90"/>
+                <line x1="95.6" y1="85.6" x2="104.4" y2="94.4"/>
+                <line x1="104.4" y1="85.6" x2="95.6" y2="94.4"/>
+              </g>
+              <circle class="sparkle" cx="97.4" cy="87.4" r="1.5"/>
+              <g class="prong" fill="var(--titanio)">
+                <circle cx="94.6" cy="84.6" r="1"/><circle cx="105.4" cy="84.6" r="1"/>
+                <circle cx="94.6" cy="95.4" r="1"/><circle cx="105.4" cy="95.4" r="1"/>
+              </g>
+            </g>
+          </g>
+          <g class="dot" id="d3">
+            <path class="star-shape" d="M100 109 L102.3 115.7 L109 118 L102.3 120.3 L100 127 L97.7 120.3 L91 118 L97.7 115.7 Z"/>
+            <g class="gem-body">
+              <circle cx="100" cy="118" r="8.4" fill="url(#gemGlow)" opacity=".9"/>
+              <circle cx="100" cy="118" r="6.2" fill="url(#gem)"/>
+              <g class="facets" stroke="#BBD7FF" stroke-width=".5" opacity=".55">
+                <line x1="100" y1="111.8" x2="100" y2="124.2"/>
+                <line x1="93.8" y1="118" x2="106.2" y2="118"/>
+                <line x1="95.6" y1="113.6" x2="104.4" y2="122.4"/>
+                <line x1="104.4" y1="113.6" x2="95.6" y2="122.4"/>
+              </g>
+              <circle class="sparkle" cx="97.4" cy="115.4" r="1.5"/>
+              <g class="prong" fill="var(--titanio)">
+                <circle cx="94.6" cy="112.6" r="1"/><circle cx="105.4" cy="112.6" r="1"/>
+                <circle cx="94.6" cy="123.4" r="1"/><circle cx="105.4" cy="123.4" r="1"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="intro-title" id="introTitle" aria-label="30 caste">
+        <span class="intro-number">30</span>
+        <span class="intro-name">Caste</span>
+      </div>
+
+      <div class="scroll-cue" id="cue">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- 2 · PRIMO TRAGUARDO -->
+    <section id="traguardo">
+      <p class="eyebrow reveal" data-k="eyebrowTraguardo"></p>
+      <h2 class="lede reveal d1" data-k="traguardo"></h2>
+      <p class="note reveal d2" data-k="traguardoNote"></p>
+      <div class="section-mark" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3 · BRANCO -->
+    <section id="wolves">
+      <p class="eyebrow reveal" data-k="eyebrowWolves"></p>
+      <h2 class="lede reveal d1" data-k="wolves"></h2>
+      <p class="note reveal d2" data-k="wolvesNote"></p>
+      <div class="wolf-pack reveal d2" aria-hidden="true">
+        <span class="wolf" style="--i:0">
+          <img class="wolf-mark" src="./wolf-blue.png" alt="">
+        </span>
+        <span class="wolf" style="--i:1">
+          <img class="wolf-mark" src="./wolf-blue.png" alt="">
+        </span>
+        <span class="wolf" style="--i:2">
+          <img class="wolf-mark" src="./wolf-blue.png" alt="">
+        </span>
+        <span class="wolf gold" style="--i:3">
+          <img class="wolf-mark" src="./wolf-gold.png" alt="">
+        </span>
+      </div>
+      <div class="section-mark" aria-hidden="true"></div>
+    </section>
+
+    <!-- 4 · AMICIZIA -->
+    <section id="amicizia">
+      <p class="eyebrow reveal" data-k="eyebrowAmicizia"></p>
+      <h2 class="lede reveal d1" data-k="amicizia"></h2>
+      <p class="note reveal d2" data-k="amiciziaNote"></p>
+      <div class="section-mark" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5 · SEGNO / TEASER -->
+    <section id="segno">
+      <i class="falling-star" style="--sx:18%;--sy:15%;--tx:50%;--ty:13%;--delay:.04s;--trail:24deg"></i>
+      <i class="falling-star" style="--sx:80%;--sy:17%;--tx:50%;--ty:13%;--delay:.16s;--trail:-22deg"></i>
+      <i class="falling-star" style="--sx:24%;--sy:42%;--tx:50%;--ty:16.7%;--delay:.24s;--trail:31deg"></i>
+      <i class="falling-star" style="--sx:84%;--sy:39%;--tx:50%;--ty:16.7%;--delay:.36s;--trail:-28deg"></i>
+      <i class="falling-star" style="--sx:20%;--sy:61%;--tx:50%;--ty:20.4%;--delay:.44s;--trail:38deg"></i>
+      <i class="falling-star" style="--sx:74%;--sy:58%;--tx:50%;--ty:20.4%;--delay:.56s;--trail:-34deg"></i>
+      <div class="jewel-slot reveal" id="jewelSlot" aria-hidden="true">
+      </div>
+      <p class="eyebrow reveal d1" data-k="eyebrowSegno"></p>
+      <p class="final-aside reveal d2" data-k="segnoAside"></p>
+      <h2 class="teaser-line reveal d3" data-k="segno"></h2>
+      <p class="final-copy reveal d4" data-k="segnoNote"></p>
+      <p class="sign reveal d5">
+        <span data-k="firma"></span>
+        <small data-k="firmaSub"></small>
+      </p>
+
+      <!--
+        ============================================================
+        PLACEHOLDER FUTURO · player audio canzone AI (NON attivo)
+        Quando la traccia sarà pronta, scommentare e impostare src.
+        Pensato per integrarsi col motivo oro: tocco discreto, qui.
+        ------------------------------------------------------------
+        <div class="song" id="song">
+          <button class="song-btn" aria-label="Ascolta">▶</button>
+          <span class="song-label">Una canzone per te</span>
+          <audio id="songAudio" preload="none" src=""></audio>
+        </div>
+        ============================================================
+      -->
+    </section>
+  </main>
+
+<script>
+/* ============================================================
+   CONFIG — tutti i testi qui. Brevi, zero retorica.
+   ============================================================ */
+const CONFIG = {
+  // sezione 2 — tre decadi
+  eyebrowTraguardo:  "Tre decadi",
+  traguardo:         "<span class='line'>Di memorie,</span><span class='line'>sbronze a Bovo</span><span class='line'>e pompadine.</span>",
+  traguardoNote:     "<span class='line'>Trent'anni da celebrare.</span><span class='line'>Tre, il numero perfetto.</span><span class='line'>Come gli amici che hai.</span><span class='line'>Il marchio del successo.</span>",
+
+  // sezione 3 — primo dei nostri
+  eyebrowAmicizia:  "Primo di noi",
+  amicizia:         "<span class='line'>Sei il primo</span><span class='line'>anche qui.</span>",
+  amiciziaNote:     "<span class='line'>Ci ricordi che si cresce.</span><span class='line'>Che la strada ci plasma.</span><span class='line'>Ma la sostanza rimane invariata.</span><span class='line'>Al tuo fianco.</span>",
+
+  // sezione 4 — quattro wolves
+  eyebrowWolves:    "Il branco",
+  wolves:           "<span class='line'>Tre Alessandri.</span><span class='line'>Un Carlo.</span><span class='line'>Quattro wolves.</span>",
+  wolvesNote:       "<span class='line'>I tuoi tre bracci destri.</span><span class='line'>Sempre al tuo fianco.</span>",
+
+  // sezione 5 — dedica finale
+  eyebrowSegno:     "Per te",
+  segnoAside:       "<span class='line'>E per questo, noi con te.</span><small>ti vogliamo solo tanto bene ma ci piace ancora&nbsp;la&nbsp;figa</small>",
+  segno:            "Tanti auguri, Caste.",
+  segnoNote:        "<span class='line'>Dai tuoi fratelli:</span><span class='brothers'><span><small>Alessandro</small><b>resi</b></span><span><small>Alessandro</small><b>berto</b></span><span><small>Alessandro</small><b>cannu</b></span></span>",
+  firma:            "Ed ora apri la scatola, coglione.",
+  firmaSub:         ""
+};
+
+/* riempi i testi dal CONFIG */
+document.querySelectorAll('[data-k]').forEach(el=>{
+  const v = CONFIG[el.dataset.k];
+  if(v!==undefined) el.innerHTML = v;
+});
+
+function splitInlineWords(el){
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while(walker.nextNode()) textNodes.push(walker.currentNode);
+
+  let index = 0;
+  textNodes.forEach(node=>{
+    const frag = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part=>{
+      if(!part) return;
+      if(/\s+/.test(part)){
+        frag.appendChild(document.createTextNode(part));
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.style.setProperty('--i', index++);
+      span.textContent = part;
+      frag.appendChild(span);
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+document.querySelectorAll('.lede,.note,.teaser-line').forEach(splitInlineWords);
+
+/* ============================================================
+   INTRO + GIOIELLO FINALE
+   ============================================================ */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const jewelStage = document.getElementById('jewelStage');
+document.getElementById('jewelSlot').appendChild(jewelStage);
+
+const ring      = document.getElementById('ring');
+const ringGlow  = document.getElementById('ringGlow');
+const ringInner = document.getElementById('ringInner');
+
+const len   = 2 * Math.PI * 8.6;  // cerchio oro
+const lenIn = 2 * Math.PI * 4.8;  // bordo interno
+ring.style.setProperty('--len', len);
+ringGlow.style.setProperty('--len', len);
+ringInner.style.setProperty('--lenIn', lenIn);
+
+function drawRing(){
+  // il cerchio oro nasce per ultimo, allineato alle gemme
+  [ring,ringGlow].forEach(el=>{
+    el.style.transition = `stroke-dashoffset var(--ring-bind) var(--ease-bind)`;
+    el.style.transform = 'rotate(-90deg)';
+    el.style.transformOrigin = '100px 146px';
+  });
+  ringInner.style.transition = `stroke-dashoffset calc(var(--ring-bind) * .8) var(--ease-bind) 300ms`;
+  ringInner.style.transform = 'rotate(-90deg)';
+  ringInner.style.transformOrigin = '100px 146px';
+  requestAnimationFrame(()=>{
+    ring.style.strokeDashoffset = '0';
+    ringGlow.style.strokeDashoffset = '0';
+    ringInner.style.strokeDashoffset = '0';
+  });
+}
+
+function runIntro(){
+  if(prefersReduced){
+    document.getElementById('introTitle').classList.add('show');
+    document.getElementById('cue').classList.add('show');
+    return;
+  }
+  setTimeout(()=>document.getElementById('introTitle').classList.add('show'), 420);
+  setTimeout(()=>document.getElementById('cue').classList.add('show'), 2050);
+}
+
+function runJewel(){
+  if(prefersReduced){
+    document.getElementById('capsule').style.opacity='1';
+    document.querySelectorAll('.dot').forEach(d=>d.classList.add('lit'));
+    ring.style.strokeDashoffset='0'; ringGlow.style.strokeDashoffset='0';
+    ringInner.style.strokeDashoffset='0';
+    return;
+  }
+
+	  const T = {
+	    capsule: 1320,
+	    s1: 1680, s2: 1880, s3: 2080, // i punti del cielo formano le stelle
+	    d1: 2480, d2: 2680, d3: 2880, // le stelle svaniscono e mostrano le gemme
+	    ring: 3600                    // infine nasce il cerchio oro allineato
+	  };
+
+	  setTimeout(()=>document.getElementById('capsule').classList.add('on'), T.capsule);
+	  setTimeout(()=>document.getElementById('d1').classList.add('starred'), T.s1);
+	  setTimeout(()=>document.getElementById('d2').classList.add('starred'), T.s2);
+	  setTimeout(()=>document.getElementById('d3').classList.add('starred'), T.s3);
+	  setTimeout(()=>document.getElementById('d1').classList.add('lit'), T.d1);
+	  setTimeout(()=>document.getElementById('d2').classList.add('lit'), T.d2);
+		  setTimeout(()=>document.getElementById('d3').classList.add('lit'), T.d3);
+	  setTimeout(drawRing, T.ring);
+}
+
+let introStarted = false;
+function startIntro(){
+  if(introStarted) return;
+  introStarted = true;
+  runIntro();
+}
+startIntro();
+window.addEventListener('load', startIntro, {once:true});
+
+let jewelStarted = false;
+function startJewel(){
+  if(jewelStarted) return;
+  jewelStarted = true;
+  document.getElementById('segno').classList.add('jewel-active');
+  runJewel();
+}
+
+/* ============================================================
+   REVEAL on scroll — IntersectionObserver
+   ============================================================ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.28, rootMargin:'0px 0px -8% 0px'});
+
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const sections = [...document.querySelectorAll('main > section')];
+const dots = [...document.querySelectorAll('.nav-dots i')];
+const sectionIo = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const idx = sections.indexOf(entry.target);
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      dots.forEach((dot,i)=>dot.classList.toggle('active', i === idx));
+      if(entry.target.id === 'segno') startJewel();
+    }
+  });
+},{threshold:.58});
+sections.forEach(section=>sectionIo.observe(section));
+</script>
+</body>
+</html>
